@@ -5,8 +5,6 @@
 - **[Download source as ZIP](https://github.com/alwencasagan549-oss/BrgySync-Management-System/archive/refs/heads/main.zip)** (GitHub archive of the `main` branch)
 - **Clone with Git:** `git clone https://github.com/alwencasagan549-oss/BrgySync-Management-System.git`
 
-*(The old `/bs/BrgySync_Full_Project.zip` link only worked on a local XAMPP copy, not on GitHub.)*
-
 ---
 
 A comprehensive web-based management system for barangay operations including resident management, document requests, blotter cases, and financial transactions.
