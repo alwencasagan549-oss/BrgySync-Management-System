@@ -1,0 +1,1464 @@
+/* ============================================================
+   PREMIUM MOBILE RESPONSIVENESS (Screens <= 768px)
+   App-like feel, optimized touch targets, fluid spacing
+   ============================================================ */
+
+/* --- Core Layout & Body --- */
+body {
+    /* Prevent horizontal scroll entirely */
+    overflow-x: hidden !important;
+    width: 100vw;
+}
+
+.main-content {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 15px 14px 80px 14px !important;
+}
+
+/* --- Premium Off-Canvas Sidebar (Drawer) --- */
+.sidebar {
+    transform: translateX(-100%);
+    width: 280px !important;
+    z-index: 1050; 
+    padding: 30px 20px !important;
+    background: rgba(255, 255, 255, 0.98) !important; /* Highly opaque for readability */
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.15) !important;
+    border-right: none !important;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) !important; /* Smooth iOS-like slide */
+}
+
+.sidebar.show {
+    transform: translateX(0);
+}
+
+/* Elegant Backdrop Dimmer */
+body.sidebar-open::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.4); /* Deep slate dimmer */
+    z-index: 1040;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    transition: opacity 0.3s ease;
+    animation: fadeIn 0.3s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* --- Mobile Navigation Links (Touch Optimized) --- */
+.sidebar .nav-link {
+    padding: 14px 18px !important; /* Larger touch target */
+    margin-bottom: 8px !important;
+    border-radius: 12px !important;
+    font-size: 1rem !important;
+    display: flex;
+    align-items: center;
+}
+
+.sidebar .nav-link i {
+    width: 24px; /* Consistent icon spacing */
+    text-align: center;
+    margin-right: 12px !important;
+    font-size: 1.1rem;
+}
+
+/* --- Top Header: Glassmorphism Card (Restored) --- */
+.header-card {
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0;
+    padding: 16px 18px !important;
+    margin: 14px 14px 20px 14px !important;
+    border-radius: 20px !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Left zone: hamburger + title in a row */
+.header-card > div:first-child {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    overflow: visible !important;
+    width: auto !important;
+}
+
+/* Title block next to hamburger */
+.header-card > div:first-child > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 12px;
+}
+
+.header-card h2 {
+    font-size: 1.15rem !important;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    max-width: calc(100vw - 130px);
+    margin-bottom: 0 !important;
+}
+
+.header-subtitle {
+    font-size: 0.75rem !important;
+    opacity: 0.6;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: calc(100vw - 130px);
+    margin-top: 2px;
+}
+
+/* Hide badge and avatar section on mobile */
+.header-card .badge {
+    display: none !important;
+}
+
+.header-card .text-end {
+    display: none !important;
+}
+
+.header-card .ms-auto {
+    display: none !important;
+}
+
+
+/* The Hamburger Button — top-left anchor */
+.hamburger-btn {
+    background: var(--primary-gradient);
+    border: none;
+    color: white;
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(102, 126, 234, 0.35);
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    margin-right: 0; /* spacing handled by parent gap */
+}
+
+.hamburger-btn:active {
+    transform: scale(0.93);
+    box-shadow: 0 1px 6px rgba(102, 126, 234, 0.2);
+}
+
+.hamburger-btn i {
+    font-size: 1rem;
+}
+
+/* Page content area below the sticky bar */
+.main-content > *:not(.header-card) {
+    padding: 0 14px;
+}
+
+/* --- Cards and Containers --- */
+.glass-card {
+    padding: 20px 15px !important; /* Slightly tighter horizontal padding */
+    margin-bottom: 20px;
+    border-radius: 20px !important; /* Softer mobile corners */
+}
+
+/* Fix Card Titles */
+.glass-card h4, .glass-card h5 {
+    font-size: 1.15rem !important;
+}
+
+/* Ensure data tables don't break the layout */
+.table-responsive {
+    border-radius: 12px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch; /* Smooth iOS scrolling */
+    margin: 0 -5px; /* Pull table slightly out to align text */
+    padding: 0 5px;
+}
+
+/* Action Buttons in tables */
+.table .btn {
+    padding: 6px 12px !important;
+    font-size: 0.8rem !important;
+}
+
+/* Adjust Dashboard Stat Cards */
+.row > .col-md-3, .row > .col-sm-6 {
+    margin-bottom: 15px;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.row {
+    margin-left: -8px;
+    margin-right: -8px;
+}
+
+/* Stat card internally */
+.stat-card {
+    padding: 20px !important;
+}
+
+.stat-icon {
+    width: 45px !important;
+    height: 45px !important;
+    font-size: 1.2rem !important;
+}
+
+/* Form Inputs - larger touch targets */
+.form-control-custom, .form-select {
+    padding: 12px 15px !important;
+    font-size: 16px !important; /* 16px prevents iOS auto-zoom on focus */
+    border-radius: 12px !important;
+}
+
+/* Main action buttons bigger and easier to tap */
+.btn-custom {
+    padding: 14px 20px !important;
+    border-radius: 12px !important;
+    font-size: 1rem !important;
+    letter-spacing: 0.5px;
+}
+
+/* Mobile Modals (like View Details) */
+.modal-dialog {
+    margin: 10px !important;
+    align-items: flex-end; /* Bottom sheet style on some phones */
+}
+
+.modal-content {
+    border-radius: 24px !important;
+}
+
+/* --- Resident Mobile Card --- */
+.resident-mobile-card {
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.resident-mobile-card:active {
+    transform: scale(0.99);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.resident-mobile-card:last-child {
+    margin-bottom: 0;
+}
+
+/* --- Document Filter Bar (Mobile) --- */
+.doc-filter-bar {
+    border-radius: 12px !important;
+    padding: 5px !important;
+}
+
+.doc-filter-pill {
+    padding: 8px 14px !important;
+    font-size: 0.8rem !important;
+    border-radius: 9px !important;
+}
+
+.doc-filter-pill i {
+    font-size: 0.75rem;
+}
+
+/* ============================================================
+   TRANSACTION PAGE MOBILE OPTIMIZATIONS
+   ============================================================ */
+
+/* Stack action buttons on mobile */
+.glass-card .d-flex.gap-2 {
+    flex-direction: column !important;
+    gap: 10px !important;
+}
+
+.glass-card .d-flex.gap-2 .btn-custom {
+    width: 100% !important;
+    justify-content: center !important;
+}
+
+/* Transaction table mobile optimization */
+.table-custom th:nth-child(4),
+.table-custom td:nth-child(4) {
+    display: none; /* Hide Source/Payee on mobile to save space */
+}
+
+.table-custom th:nth-child(6),
+.table-custom td:nth-child(6) {
+    display: none; /* Hide Receipt # on mobile to save space */
+}
+
+/* Show important info in a more compact way on mobile */
+.table-custom tbody td {
+    padding: 12px 10px !important;
+    font-size: 0.85rem !important;
+}
+
+.table-custom thead th {
+    padding: 12px 10px !important;
+    font-size: 0.7rem !important;
+}
+
+/* Status badge smaller on mobile */
+.table-custom .status-badge {
+    padding: 4px 10px !important;
+    font-size: 0.7rem !important;
+}
+
+/* Dashboard & Utility Classes */
+.smaller-text {
+    font-size: 0.75rem !important;
+}
+
+.dashboard-mobile-card {
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(0, 0, 0, 0.06) !important;
+    border-radius: 16px !important;
+    padding: 16px !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03) !important;
+    transition: transform 0.2s ease;
+}
+
+.dashboard-mobile-card:active {
+    transform: scale(0.98);
+}
+
+/* Transaction mobile card view (alternative to table) */
+.transaction-mobile-card {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.transaction-mobile-card:active {
+    transform: scale(0.99);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.transaction-mobile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.transaction-mobile-amount {
+    font-size: 1.2rem;
+    font-weight: 800;
+}
+
+.transaction-mobile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.85rem;
+}
+
+.transaction-mobile-detail-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+.transaction-mobile-label {
+    color: var(--slate-light);
+    font-weight: 500;
+}
+
+.transaction-mobile-value {
+    font-weight: 600;
+    color: var(--slate);
+}
+
+/* Mobile modal optimizations for transaction forms */
+.modal-dialog {
+    margin: 10px !important;
+    max-height: calc(100vh - 20px);
+    overflow-y: auto;
+}
+
+.modal-body {
+    padding: 20px !important;
+}
+
+.modal-footer {
+    padding: 15px 20px !important;
+}
+
+.modal-footer .btn {
+    flex: 1;
+    padding: 12px 16px !important;
+}
+
+/* Receipt modal mobile optimization */
+#receiptTriggerModal .modal-dialog {
+    margin: 5px !important;
+}
+
+.receipt-paper {
+    padding: 30px 20px !important;
+    font-size: 0.9rem !important;
+}
+
+.receipt-paper h4 {
+    font-size: 1.1rem !important;
+}
+
+.receipt-paper h5 {
+    font-size: 0.95rem !important;
+}
+
+.receipt-amount {
+    font-size: 1.8rem !important;
+    padding: 12px 20px !important;
+}
+
+.receipt-footer .row {
+    gap: 10px;
+}
+
+.receipt-footer .col-6 {
+    flex: 1;
+    min-width: 0;
+}
+
+/* ============================================================
+   ADD INCOME & EXPENSE MODAL MOBILE OPTIMIZATIONS
+   ============================================================ */
+
+/* Shared modal sizing for both Income and Expense */
+#incomeModal .modal-dialog,
+#expenseModal .modal-dialog {
+    margin: 8px !important;
+    max-width: calc(100vw - 16px);
+}
+
+#incomeModal .modal-content,
+#expenseModal .modal-content {
+    border-radius: 20px !important;
+}
+
+#incomeModal .modal-header,
+#expenseModal .modal-header {
+    padding: 16px 20px !important;
+}
+
+/* Icon box styling for both modals */
+#incomeModal .modal-header .d-flex.align-items-center.gap-3 > div:first-child,
+#expenseModal .modal-header .d-flex.align-items-center.gap-3 > div:first-child {
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    flex-shrink: 0;
+}
+
+#incomeModal .modal-header .d-flex.align-items-center.gap-3 > div:first-child i,
+#expenseModal .modal-header .d-flex.align-items-center.gap-3 > div:first-child i {
+    font-size: 0.85rem !important;
+}
+
+/* Modal title styling */
+#incomeModal .modal-title,
+#expenseModal .modal-title {
+    font-size: 1rem !important;
+}
+
+/* Form controls in both modals */
+#incomeModal .form-control-custom,
+#incomeModal .form-control-custom:focus,
+#expenseModal .form-control-custom,
+#expenseModal .form-control-custom:focus {
+    padding: 14px 16px !important;
+    font-size: 16px !important; /* Prevents iOS zoom on focus */
+    border-radius: 12px !important;
+    min-height: 48px; /* Touch-friendly height */
+}
+
+/* Dropdown optimization for mobile */
+#incomeModal select.form-control-custom,
+#expenseModal select.form-control-custom {
+    padding-right: 40px !important; /* Space for dropdown arrow */
+    background-position: right 12px center;
+    background-size: 16px;
+}
+
+/* Form labels in both modals */
+#incomeModal .form-label-custom,
+#expenseModal .form-label-custom {
+    font-size: 0.8rem !important;
+    margin-bottom: 8px !important;
+}
+
+/* Required asterisk styling */
+#incomeModal .form-label-custom .text-danger,
+#expenseModal .form-label-custom .text-danger {
+    font-size: 0.7rem;
+}
+
+/* Form groups spacing */
+#incomeModal .modal-body .mb-3,
+#expenseModal .modal-body .mb-3 {
+    margin-bottom: 14px !important;
+}
+
+/* Modal footer buttons for both modals */
+#incomeModal .modal-footer,
+#expenseModal .modal-footer {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    padding: 10px 20px 20px !important;
+}
+
+#incomeModal .modal-footer .btn,
+#expenseModal .modal-footer .btn {
+    flex: 1;
+    padding: 12px 16px !important;
+    font-size: 0.9rem !important;
+    border-radius: 12px !important;
+    justify-content: center;
+}
+
+/* Make the textarea in income modal more mobile-friendly */
+#incomeModal textarea.form-control-custom {
+    min-height: 80px;
+    resize: none;
+}
+
+/* ============================================================
+   ADD RESIDENT PAGE MOBILE OPTIMIZATIONS
+   ============================================================ */
+
+/* Header icon box - matches income/expense modal style */
+.resident-form-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--resident-gradient);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+}
+
+.resident-form-icon i {
+    color: white;
+    font-size: 1.1rem;
+}
+
+/* Header title sizing */
+.resident-form-header h5 {
+    font-size: 1.1rem !important;
+    margin-bottom: 0 !important;
+}
+
+/* Back button sizing */
+.resident-form-header .back-btn {
+    padding: 8px 14px !important;
+    font-size: 0.85rem !important;
+}
+
+/* Mobile card-style form sections */
+#addResidentForm .mb-4 {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    padding: 20px 16px;
+    margin-bottom: 16px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+/* Section headers inside cards */
+#addResidentForm .mb-4 > h5 {
+    font-size: 0.95rem !important;
+    padding-bottom: 12px !important;
+    margin-bottom: 16px !important;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#addResidentForm .mb-4 > h5 i {
+    font-size: 0.9rem;
+    color: var(--resident-dark);
+}
+
+/* Stack form columns on mobile */
+#addResidentForm .row {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+#addResidentForm .row > .col-md-6,
+#addResidentForm .row > .col-md-4 {
+    width: 100% !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+/* Form inputs touch-friendly */
+#addResidentForm .form-control-custom {
+    padding: 14px 16px !important;
+    font-size: 16px !important; /* Prevents iOS zoom */
+    border-radius: 12px !important;
+    min-height: 48px;
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* Form labels */
+#addResidentForm .form-label-custom {
+    font-size: 0.8rem !important;
+    margin-bottom: 8px !important;
+    font-weight: 600;
+    color: var(--slate);
+}
+
+/* Form labels with icons */
+#addResidentForm .form-label-custom i {
+    font-size: 0.75rem;
+    margin-right: 4px !important;
+    color: var(--resident-dark);
+}
+
+/* Form checkboxes on mobile - card style */
+#addResidentForm .form-check-custom {
+    padding: 16px !important;
+    border-radius: 12px !important;
+    background: rgba(255, 255, 255, 0.8) !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    margin-bottom: 12px !important;
+}
+
+#addResidentForm .form-check-label {
+    font-size: 0.9rem !important;
+    padding-left: 8px;
+}
+
+#addResidentForm .form-check-label strong {
+    color: var(--dark);
+}
+
+#addResidentForm .form-check-label small {
+    font-size: 0.75rem !important;
+    color: var(--slate-light);
+}
+
+/* Address textarea */
+#addResidentForm textarea.form-control-custom {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Contact helper text */
+#addResidentForm small.text-muted {
+    font-size: 0.75rem !important;
+    margin-top: 6px !important;
+    display: block;
+    color: var(--slate-light) !important;
+}
+
+/* Action buttons container - fixed at bottom on mobile */
+#addResidentForm .d-flex.justify-content-between,
+.resident-form-actions {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 16px 20px calc(16px + env(safe-area-inset-bottom)) !important;
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.08);
+    z-index: 100;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    align-items: center;
+    justify-content: center !important;
+}
+
+/* Cancel link - style as button */
+#addResidentForm .d-flex.justify-content-between > a.btn-secondary-custom {
+    flex: 1 !important;
+    text-decoration: none !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 10px !important;
+    font-size: 0.85rem !important;
+    border-radius: 12px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 1.5px solid #cbd5e0 !important;
+    color: var(--slate-light) !important;
+}
+
+/* The div wrapping Reset and Save */
+#addResidentForm .d-flex.justify-content-between > div {
+    display: flex !important;
+    gap: 8px !important;
+    flex: 2 !important;
+    margin: 0 !important;
+}
+
+/* Reset and Save buttons */
+#addResidentForm .d-flex.justify-content-between > div > .btn {
+    flex: 1 !important;
+    padding: 14px 10px !important;
+    font-size: 0.85rem !important;
+    border-radius: 12px !important;
+    justify-content: center !important;
+    display: inline-flex !important;
+    align-items: center;
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+/* Remove me-2 margin from Reset button on mobile */
+#addResidentForm .d-flex.justify-content-between > div > .btn.me-2 {
+    margin-right: 0 !important;
+    background: transparent !important;
+    border: 1.5px solid #cbd5e0 !important;
+    color: var(--slate-light) !important;
+}
+
+/* Add padding to form bottom to account for fixed buttons */
+.glass-card:has(#addResidentForm) {
+    padding: 16px 14px 90px !important;
+    margin-bottom: 0 !important;
+}
+
+/* Hide side panel on mobile */
+.col-lg-4:has(.content-card) {
+    display: none !important;
+}
+
+/* Form group spacing */
+#addResidentForm .mb-3 {
+    margin-bottom: 14px !important;
+}
+
+#addResidentForm .mb-3:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Success modal mobile optimization */
+#successModal .modal-dialog {
+    margin: 10px !important;
+}
+
+#successModal .modal-body {
+    padding: 30px 20px !important;
+}
+
+#successModal h3 {
+    font-size: 1.3rem !important;
+}
+
+#successModal p {
+    font-size: 0.9rem !important;
+}
+
+#successModal .btn {
+    padding: 14px 20px !important;
+}
+
+/* ============================================================
+   HOMEPAGE MOBILE OPTIMIZATIONS
+   ============================================================ */
+
+/* --- Hero Section --- */
+.hero-card {
+    padding: 28px 18px !important;
+    border-radius: 20px !important;
+    margin: 0 4px;
+}
+
+.hero-section {
+    padding: 16px 0;
+    min-height: auto;
+}
+
+.hero-emblem {
+    width: 80px !important;
+    height: 80px !important;
+    border-radius: 20px !important;
+}
+
+.hero-emblem img {
+    width: 56px !important;
+    height: 56px !important;
+}
+
+.hero-title {
+    font-size: 1.7rem !important;
+}
+
+.hero-subtitle {
+    font-size: 0.95rem !important;
+}
+
+.hero-badge {
+    font-size: 0.65rem;
+    padding: 5px 14px;
+    letter-spacing: 1px;
+}
+
+.hero-divider {
+    width: 70px;
+    height: 4px;
+    margin: 16px auto;
+}
+
+.hero-section-divider {
+    margin: 24px 0;
+}
+
+.hero-buttons-row {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+}
+
+.btn-hero {
+    min-width: unset;
+    max-width: unset;
+    padding: 16px 20px;
+    border-radius: 16px;
+}
+
+.btn-hero-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+    border-radius: 12px;
+}
+
+.btn-hero-label {
+    font-size: 0.9rem;
+}
+
+.btn-hero-desc {
+    font-size: 0.7rem;
+}
+
+/* Stats strip on mobile */
+.hero-card .row.g-2 > .col-4 > div {
+    padding: 10px 4px !important;
+    border-radius: 12px !important;
+}
+
+.hero-card .row.g-2 > .col-4 > div > div:first-child {
+    font-size: 1.1rem !important;
+}
+
+.hero-card .row.g-2 > .col-4 > div > div:last-child {
+    font-size: 0.6rem !important;
+}
+
+/* --- About Section --- */
+.about-section {
+    padding: 30px 0 !important;
+}
+
+.about-section .row.g-5 {
+    gap: 24px !important;
+    row-gap: 24px !important;
+}
+
+.about-content {
+    text-align: center;
+}
+
+.about-content .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 auto 12px;
+    font-size: 0.7rem;
+    padding: 6px 16px;
+}
+
+.about-content .badge::before {
+    content: '\f05a';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 0.65rem;
+}
+
+.about-content h2 {
+    font-size: 1.4rem !important;
+    text-align: center;
+    line-height: 1.3;
+}
+
+.about-content p {
+    text-align: center;
+    font-size: 0.88rem;
+    line-height: 1.6;
+}
+
+.about-content .lead {
+    font-size: 0.92rem !important;
+}
+
+/* About info card */
+.about-section .glass-card {
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+}
+
+.about-section .info-item {
+    padding: 16px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    flex-direction: column !important;
+    text-align: center !important;
+}
+
+.about-section .info-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0 !important;
+}
+
+.about-section .info-item:first-child {
+    padding-top: 0 !important;
+}
+
+.info-icon {
+    width: 48px !important;
+    height: 48px !important;
+    font-size: 1.1rem !important;
+    border-radius: 14px !important;
+    min-width: 48px;
+    margin: 0 auto 12px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.about-section .info-item h6 {
+    font-size: 0.95rem !important;
+    margin-bottom: 4px !important;
+}
+
+.about-section .info-item small {
+    font-size: 0.82rem !important;
+    opacity: 0.8;
+}
+
+/* --- Features Section --- */
+.features-section {
+    padding: 30px 0 !important;
+}
+
+.features-heading {
+    font-size: 1.6rem !important;
+    margin-bottom: 8px !important;
+}
+
+.features-subheading {
+    font-size: 0.88rem !important;
+    margin-bottom: 24px !important;
+}
+
+.feature-card {
+    padding: 24px 16px !important;
+    border-radius: 18px !important;
+}
+
+.feature-icon-wrap {
+    width: 52px !important;
+    height: 52px !important;
+    font-size: 1.3rem !important;
+    border-radius: 14px !important;
+}
+
+.feature-title {
+    font-size: 0.95rem !important;
+    margin-top: 14px !important;
+}
+
+.feature-desc {
+    font-size: 0.8rem !important;
+    line-height: 1.5 !important;
+}
+
+/* Feature cards grid - 2 columns on mobile */
+.features-section .col-6 {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    margin-bottom: 8px;
+}
+
+/* --- Announcements Section --- */
+.announcements-section .glass-card {
+    padding: 16px !important;
+    border-radius: 16px !important;
+}
+
+.announcements-section .badge {
+    font-size: 0.65rem !important;
+    padding: 6px 14px !important;
+}
+
+.announcements-section h6 {
+    font-size: 0.85rem !important;
+    line-height: 1.5 !important;
+}
+
+/* --- Vision Section --- */
+.vision-section {
+    padding: 30px 0 !important;
+}
+
+.vision-section .glass-card {
+    padding: 28px 20px !important;
+    border-radius: 18px !important;
+}
+
+.vision-section h3 {
+    font-size: 1.2rem !important;
+}
+
+.vision-section p {
+    font-size: 0.88rem !important;
+    line-height: 1.6 !important;
+}
+
+.vision-section .fs-1 {
+    font-size: 2rem !important;
+}
+
+/* --- FAQ Section --- */
+.faq-section {
+    padding: 30px 0 !important;
+}
+
+.faq-section h2 {
+    font-size: 1.4rem !important;
+}
+
+.faq-section .text-secondary {
+    font-size: 0.88rem !important;
+}
+
+.faq-accordion .accordion-button {
+    font-size: 0.88rem !important;
+    padding: 14px 16px !important;
+}
+
+.faq-accordion .accordion-body {
+    font-size: 0.85rem !important;
+    padding: 12px 16px !important;
+    line-height: 1.6 !important;
+}
+
+/* --- Contact Section --- */
+.contact-section {
+    padding: 30px 0 !important;
+}
+
+.contact-info-card {
+    padding: 24px 16px !important;
+    border-radius: 20px !important;
+}
+
+.contact-info-card h2 {
+    font-size: 1.4rem !important;
+    text-align: center;
+}
+
+.contact-info-card > .row > .col-lg-5 > p {
+    text-align: center;
+    font-size: 0.88rem !important;
+}
+
+/* Contact info items */
+.contact-section .d-flex.align-items-center.gap-4 {
+    gap: 14px !important;
+    margin-bottom: 16px !important;
+}
+
+.contact-section .info-icon {
+    width: 38px !important;
+    height: 38px !important;
+    font-size: 0.85rem !important;
+    border-radius: 10px !important;
+}
+
+/* Contact form */
+.contact-section .glass-card {
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+}
+
+.contact-section .glass-card h5 {
+    font-size: 1rem !important;
+    text-align: center;
+}
+
+.contact-section .form-control-homepage {
+    padding: 14px 16px !important;
+    font-size: 16px !important;
+    border-radius: 12px !important;
+}
+
+.contact-section textarea.form-control-homepage {
+    min-height: 100px;
+}
+
+.contact-section .btn-primary-custom {
+    padding: 14px 20px !important;
+    font-size: 0.9rem !important;
+    border-radius: 50px !important;
+}
+
+/* --- Document Request Page Mobile --- */
+.form-label-custom {
+    font-size: 0.8rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 10px !important;
+    color: var(--slate) !important;
+    display: flex;
+    align-items: center;
+}
+
+.form-label-custom i {
+    font-size: 0.9rem;
+}
+
+select.form-control-custom,
+textarea.form-control-custom {
+    background-color: rgba(255, 255, 255, 0.8) !important;
+    border: 1.5px solid rgba(0, 0, 0, 0.08) !important;
+    padding: 15px 18px !important;
+    font-size: 16px !important;
+    border-radius: 14px !important;
+    transition: all 0.2s ease;
+}
+
+select.form-control-custom:focus,
+textarea.form-control-custom:focus {
+    background-color: #fff !important;
+    border-color: #667eea !important;
+    box-shadow: 0 0 15px rgba(102, 126, 234, 0.1) !important;
+}
+
+.dashboard-mobile-card {
+    background: rgba(255, 255, 255, 0.7) !important;
+    border: 1px solid rgba(0, 0, 0, 0.05) !important;
+    border-radius: 20px !important;
+    padding: 20px !important;
+}
+
+#successModal .modal-content {
+    border-radius: 32px !important;
+    overflow: hidden;
+}
+
+#successModal .modal-body {
+    padding: 40px 24px !important;
+}
+
+/* --- Footer --- */
+.homepage-footer {
+    padding: 40px 0 24px !important;
+    border-radius: 24px 24px 0 0 !important;
+    margin-top: 0 !important;
+}
+
+/* Brand section - centered with icon */
+.homepage-footer .col-lg-4 {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.homepage-footer .footer-brand {
+    text-align: center;
+    margin-bottom: 12px !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.homepage-footer .footer-brand > div {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.homepage-footer .footer-brand > div i {
+    font-size: 0.85rem;
+}
+
+.homepage-footer .footer-brand span {
+    font-size: 1.15rem;
+}
+
+.homepage-footer .col-lg-4 > p {
+    font-size: 0.82rem !important;
+    line-height: 1.7 !important;
+    max-width: 320px;
+    margin: 0 auto 16px !important;
+}
+
+/* Social icons - compact row */
+.homepage-footer .footer-socials {
+    justify-content: center;
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.homepage-footer .social-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    margin-right: 0;
+}
+
+/* Quick Links & Resources - side by side cards */
+.homepage-footer .row.g-5 > .col-6 {
+    padding: 0 10px !important;
+    margin-bottom: 0 !important;
+}
+
+.homepage-footer .row.g-5 {
+    row-gap: 24px !important;
+}
+
+.homepage-footer h6 {
+    font-size: 0.8rem !important;
+    margin-bottom: 10px !important;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.homepage-footer .footer-link {
+    font-size: 0.82rem !important;
+    margin-bottom: 8px !important;
+    padding: 4px 0;
+}
+
+/* Contact Info section - full width card style */
+.homepage-footer .col-lg-3 {
+    width: 100% !important;
+    margin-top: 4px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    padding: 16px !important;
+}
+
+.homepage-footer .col-lg-3 h6 {
+    text-align: center;
+    border-bottom: none;
+    margin-bottom: 14px !important;
+}
+
+.homepage-footer .col-lg-3 .small {
+    font-size: 0.85rem !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 12px !important;
+}
+
+.homepage-footer .col-lg-3 .small i {
+    font-size: 0.85rem;
+    width: 24px;
+    text-align: center;
+}
+
+/* Divider */
+.homepage-footer hr {
+    margin: 24px 0 16px !important;
+    border-color: rgba(255, 255, 255, 0.06) !important;
+}
+
+/* Bottom bar */
+.homepage-footer .d-flex.flex-column.flex-md-row {
+    text-align: center;
+    gap: 6px !important;
+}
+
+.homepage-footer .footer-copy {
+    font-size: 0.72rem !important;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.homepage-footer .d-flex .small {
+    font-size: 0.72rem !important;
+}
+
+/* ============================================================
+   LOGIN PAGES MOBILE OPTIMIZATIONS (Official & Resident)
+   ============================================================ */
+
+/* Mobile uses the same design as desktop - just adjust sizing */
+
+/* Login card - responsive padding */
+.login-card {
+    padding: 32px 20px !important;
+    border-radius: 24px !important;
+    margin: 16px 8px !important;
+    max-width: calc(100vw - 16px) !important;
+}
+
+/* Logo wrapper */
+.login-logo-wrapper {
+    width: 70px !important;
+    height: 70px !important;
+    margin-bottom: 18px !important;
+}
+
+.login-logo {
+    width: 48px !important;
+    height: 48px !important;
+}
+
+/* Login header */
+.login-card-header {
+    margin-bottom: 28px !important;
+}
+
+.login-title {
+    font-size: 1.5rem !important;
+    margin-bottom: 8px !important;
+}
+
+.login-subtitle {
+    font-size: 0.9rem !important;
+}
+
+/* Error message */
+.login-error {
+    padding: 12px 16px !important;
+    font-size: 0.85rem !important;
+    margin-bottom: 20px !important;
+    border-radius: 14px !important;
+}
+
+.login-error i {
+    font-size: 0.9rem;
+}
+
+/* Form */
+.login-form {
+    margin-bottom: 24px !important;
+}
+
+.login-form-group {
+    margin-bottom: 16px !important;
+}
+
+.login-label {
+    font-size: 0.8rem !important;
+    margin-bottom: 6px !important;
+}
+
+/* Input - touch-friendly sizing */
+.login-input-icon {
+    left: 14px !important;
+    font-size: 0.95rem;
+}
+
+.login-input {
+    padding: 14px 14px 14px 44px !important;
+    font-size: 16px !important;
+    border-radius: 12px !important;
+    min-height: 50px;
+}
+
+/* Button */
+.login-button {
+    padding: 14px 20px !important;
+    font-size: 0.95rem !important;
+    border-radius: 12px !important;
+    margin-top: 6px !important;
+}
+
+/* Footer */
+.login-footer {
+    padding-top: 20px !important;
+}
+
+.login-register-text {
+    font-size: 0.85rem !important;
+    margin-bottom: 14px !important;
+}
+
+.login-link {
+    font-size: 0.85rem !important;
+}
+
+.login-home-link {
+    font-size: 0.8rem !important;
+    padding: 8px 14px !important;
+}
+.login-body {
+    background: #3a2512 !important; /* Lighter earthy fallback */
+}
+
+.login-body .background-overlay {
+    background: var(--earthy-overlay) !important;
+    backdrop-filter: blur(25px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(25px) saturate(150%) !important;
+}
+
+.earthy-card {
+    padding: 30px 20px !important;
+    margin: 15px 10px !important;
+    border-radius: 24px !important;
+}
+
+.earthy-login-container {
+    padding: 15px !important;
+}
+
+.earthy-logo-wrapper {
+    width: 80px !important;
+    height: 80px !important;
+}
+
+.earthy-logo {
+    width: 60px !important;
+    height: 60px !important;
+}
+
+.earthy-title {
+    font-size: 1.8rem !important;
+}

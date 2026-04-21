@@ -1,0 +1,18 @@
+# Local / secrets
+.env
+.env.*
+*.log
+*.zip
+
+# User-uploaded documents (keep download handler)
+/uploads/documents/*
+!/uploads/documents/download.php
+
+# phpqrcode generated cache
+/assets/phpqrcode/cache/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
